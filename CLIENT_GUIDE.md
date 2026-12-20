@@ -55,7 +55,8 @@ built-in AI (about 5 GB, 15–45 minutes). It ends with **Setup complete**. If i
 (for example, the internet dropped), just double-click `setup.bat` again: it continues where it
 stopped.
 
-Setup is complete.
+Setup is complete. The app starts with one sample past paper, **Physics Board 2024 (sample)**, so you
+can try practice-paper generation straight away.
 
 ## 3. Starting the app (every day)
 

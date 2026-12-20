@@ -26,23 +26,26 @@ if exist venv\Scripts\python.exe (
   if errorlevel 1 rmdir /s /q venv
 )
 if not exist venv\Scripts\python.exe (
-  echo [1/5] Creating the Python environment...
+  echo [1/6] Creating the Python environment...
   py -3.12 -m venv venv
   if errorlevel 1 goto :fail
 )
-echo [2/5] Installing the backend's Python packages...
+echo [2/6] Installing the backend's Python packages...
 venv\Scripts\python.exe -m pip install --upgrade pip --quiet
 venv\Scripts\python.exe -m pip install -r requirements.txt
 if errorlevel 1 goto :fail
-echo [3/5] Creating the database...
+echo [3/6] Creating the database...
 venv\Scripts\python.exe manage.py migrate
 if errorlevel 1 goto :fail
-echo [4/5] Downloading the built-in AI and search models, about 5 GB. If this stops, run setup.bat again: it continues.
+echo [4/6] Downloading the built-in AI and search models, about 5 GB. If this stops, run setup.bat again: it continues.
 venv\Scripts\python.exe manage.py download_llm
+if errorlevel 1 goto :fail
+echo [5/6] Adding the sample past paper...
+venv\Scripts\python.exe manage.py load_samples
 if errorlevel 1 goto :fail
 
 cd ..\Past_Papers
-echo [5/5] Installing the website's packages. Yellow "npm warn" lines are normal...
+echo [6/6] Installing the website's packages. Yellow "npm warn" lines are normal...
 call npm ci
 if errorlevel 1 goto :fail
 

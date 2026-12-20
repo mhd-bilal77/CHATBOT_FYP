@@ -36,6 +36,7 @@ py -3.12 -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 .\venv\Scripts\python.exe manage.py migrate
 .\venv\Scripts\python.exe manage.py download_llm
+.\venv\Scripts\python.exe manage.py load_samples
 .\venv\Scripts\python.exe manage.py runserver
 ```
 
@@ -49,6 +50,9 @@ npm start
 
 Then open http://localhost:3000. Sign-up creates student accounts; make a teacher an admin with
 `python manage.py make_admin <email>`.
+
+A sample past paper, "Physics Board 2024 (sample)" (`backend/samples/`), is added by setup, so a
+new install can generate a practice paper straight away.
 
 ## Not in this repository
 

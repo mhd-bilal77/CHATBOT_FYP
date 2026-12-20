@@ -227,6 +227,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py download_llm
+python manage.py load_samples
 ```
 
 If PowerShell says running scripts is disabled when you activate the venv, run this once and try again:
@@ -247,6 +248,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py download_llm
+python manage.py load_samples
 ```
 
 ### What these steps do
@@ -261,6 +263,9 @@ python manage.py download_llm
 - `download_llm` downloads the search model (about 90 MB) and the built-in AI model (about 4.9 GB) into
   `backend/llm_model/` and shows its progress. It can take 15–45 minutes depending on the connection.
   If it is interrupted, run it again: it continues where it stopped.
+- `load_samples` adds the sample past paper that comes with the project (`backend/samples/`,
+  "Physics Board 2024 (sample)", class 9) so the Past Papers page has something to try. It is safe to run
+  again: a sample already in the app is skipped.
 - If you copied in a `db.sqlite3` from an older version of the project (which kept document text in
   Pinecone), run `python manage.py reindex_documents` once to rebuild the local knowledge base from the
   PDFs in `media/`. Older documents are also indexed automatically the first time they are used.
@@ -401,7 +406,7 @@ Everything the app stores lives in two places:
 
 Copy `db.sqlite3` and `media/` together; one without the other gives missing files or missing records.
 To start with an empty app instead, delete `db.sqlite3` and the contents of `media/`, then run
-`python manage.py migrate` again.
+`python manage.py migrate` again (and `python manage.py load_samples` for the sample past paper).
 
 ## 12. Sharing the project with someone else
 
