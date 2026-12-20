@@ -21,22 +21,24 @@ class Command(BaseCommand):
         parser.add_argument('--limit', type=int, help='Only the first N questions.')
 
     def handle(self, *args, **opts):
-        from core.views import _build_system_prompt
+        from core.views import _build_system_prompt, needs_calculator
 
         if opts['model_dir']:
             llm_service.LOCAL_DIR = Path(opts['model_dir']).resolve()
         items = json.loads((EVAL_DIR / 'accuracy_questions.json').read_text(encoding='utf-8'))
         items = items[:opts['limit']] if opts['limit'] else items
-        system = _build_system_prompt('GENERAL', '9th', '')
 
         results, passed = [], 0
         for item in items:
             t = time.time()
+            # Same choices as the chatbot: concept questions get no calculator text or formula steps
+            calculation = needs_calculator(item['question'])
+            system = _build_system_prompt('GENERAL', '9th', '', calculation)
             answer = llm_service.generate(
                 [{'role': 'system', 'content': system},
                  {'role': 'user', 'content': item['question'] +
                   "\nEnd your reply with a line 'Final answer: ...'."}],
-                temperature=0.2, max_tokens=500, calculator=not opts['no_calculator'])
+                temperature=0.2, max_tokens=500, calculator=calculation and not opts['no_calculator'])
             ok = grade(answer, item)
             passed += ok
             seconds = round(time.time() - t)

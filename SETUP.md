@@ -8,6 +8,10 @@ It covers Windows (main), macOS and Linux.
 
 If you have done this before, this is the whole job in order. Each step is explained in detail below.
 
+**On Windows, steps 3–7 are automated:** double-click `setup.bat` once, then `start.bat` every time
+(`make-admin.bat` makes a teacher an admin). The manual steps below do the same thing and work on
+macOS and Linux too.
+
 1. Install **Python 3.12** and **Node.js 24 LTS**.
 2. Copy the project to a short path, e.g. `C:\Projects\CHATBOT_FYP`.
 3. Delete `backend\venv` and `Past_Papers\node_modules` if they came with the copy.
@@ -55,15 +59,30 @@ memory. Results on the development laptop (Ryzen 7 5850U, 12 GB RAM, no graphics
 | Setup | Score | Time per answer |
 |---|---|---|
 | Previous model (Phi-3.5-mini), no calculator | 16 / 18 | about 53 s |
-| Phi-4-mini with the calculator (this version) | 17 / 18 | about 27 s (longest 44 s) |
+| Phi-4-mini with the calculator | 17 / 18 | about 27 s (longest 44 s) |
+| Phi-4-mini, calculator, concept-question prompt, improved checker (this version) | 18 / 18 | about 30 s (longest 47 s; fact questions 16–21 s) |
 
-The one miss was a circle area the model worked out in its head (155.04 instead of 153.94); the
-calculator's checker now corrects that kind of line too, and the same answer passes when checked again.
+The earlier miss was a circle area the model worked out in its head (155.04, later 155.936, instead of
+153.94); the checker now also reads units in a sum (`3.1416 × (7 cm)^2`) and skips a label line such as
+"Calculate the area:" before the result, so these are corrected. Questions with nothing to calculate
+("What is inertia?") are now told to explain with an everyday example and never to invent a formula:
+told to "write the formula" for every question, the model had answered that one with I = mv, which is
+momentum. The check above does not include such a question, so it was confirmed on the website.
 
-**Speed on the website** (same laptop): the first request after starting the backend loads the model
-(about 12 s). After that a chatbot answer takes about 25–35 s, and a 5-question practice paper about
-1–1½ minutes. Longer papers take longer and may be cut short: papers of up to about 8 questions get a
-complete answer key.
+**Speed on the website** (same laptop). The model reads the prompt at about 0.04 s per token, then
+writes about 5–6 tokens a second. Answers are **streamed**: the website shows the text as it is
+written, then replaces it with the finished, checked answer.
+
+| Request | First words appear | Finished |
+|---|---|---|
+| Chat question without numbers ("What is inertia?") | about 7–10 s | about 20–30 s |
+| Chat question with numbers (uses the calculator text) | about 18 s | about 25–40 s |
+| 5-question practice paper (the default) | about 45 s | about 2–2½ min |
+
+To keep this fast, questions with no digits and no calculation words skip the calculator
+instructions (about 200 tokens, 8–10 s of reading), and generation stops as soon as the model starts
+repeating itself (in testing, a paper's last answer once repeated one phrase until the length
+limit). Papers of up to about 8 questions get a complete answer key; the page offers 1–10.
 
 ## 2. What you need
 
@@ -80,27 +99,31 @@ complete answer key.
 
 ## 3. Get the project onto the new machine
 
-**Option A — from a zip file.** Extract it, then move the project folder to a short path such as
-`C:\Projects\CHATBOT_FYP`. A short path keeps commands easy to type and avoids Windows' 260-character
-path limit, which deeply nested folders like `Downloads\CHATBOT_FYP\CHATBOT_FYP\CHATBOT_FYP` can hit.
+**Option A — as a zip file.** On https://github.com/mhd-bilal77/CHATBOT_FYP click **Code**, then
+**Download ZIP** (or use a zip you were given). Extract it, then move the project folder to a short
+path such as `C:\Projects\CHATBOT_FYP`. A short path keeps commands easy to type and avoids Windows'
+260-character path limit, which deeply nested folders like `Downloads\CHATBOT_FYP\CHATBOT_FYP` can hit.
 
-**Option B — from GitHub** (needs Git and access to the repository):
+**Option B — with Git:**
 
 ```
-git clone https://github.com/rfazal853ml/CHATBOT_FYP.git C:\Projects\CHATBOT_FYP
+git clone https://github.com/mhd-bilal77/CHATBOT_FYP.git C:\Projects\CHATBOT_FYP
 ```
 
-The project folder should look like this:
+The project folder should look like this (the files marked "created" appear during setup):
 
 ```
 CHATBOT_FYP/
   SETUP.md                  this guide
+  setup.bat                 Windows: one-time setup (sections 6 and 8, automated)
+  start.bat                 Windows: starts the backend and the website
+  make-admin.bat            Windows: makes an account an admin
   backend/                  Django API server
     manage.py
     requirements.txt        Python packages
-    .env                    settings (you edit this)
-    db.sqlite3              database (users, notes, papers)
-    media/                  uploaded PDF files
+    .env                    optional settings (you create it, section 7)
+    db.sqlite3              database (users, notes, papers); created
+    media/                  uploaded PDF files; created
     backend/settings.py     Django settings
     core/                   app code (models, views, built-in AI and knowledge-base services)
     llm_model/              built-in AI model and search model (created by download_llm)
@@ -410,7 +433,7 @@ To start with an empty app instead, delete `db.sqlite3` and the contents of `med
 | "Failed to fetch" or CORS error in the browser | The backend isn't running, or the website isn't on port 3000/3001. |
 | `Error: That port is already in use` (backend) | Something else uses port 8000. Run `python manage.py runserver 8001` and set `REACT_APP_API_URL=http://127.0.0.1:8001/api` (section 8). |
 | Practice paper's answer key stops part-way | Long papers hit the model's length limit. Generate about 8 questions or fewer at a time. |
-| Chatbot answers are slow | The built-in model runs on the CPU: 20 seconds to 1 minute per answer is normal. Close other heavy programs, or set `LOCAL_LLM_MAX_TOKENS=400` in `backend/.env` for shorter, faster answers. Only one question is answered at a time. |
+| Chatbot answers are slow | The built-in model runs on the CPU: words start appearing after 7–20 seconds and a whole answer takes 25–40 seconds. Close other heavy programs, or set `LOCAL_LLM_MAX_TOKENS=400` in `backend/.env` for shorter, faster answers. Only one question is answered at a time. |
 | Chatbot says "The built-in AI model could not run" | The model download is missing or broken. Stop the backend, run `python manage.py download_llm`, then start it again. If it still fails, delete `backend/llm_model` and download again. |
 | `download_llm` stops with a network error | Run it again; it resumes. |
 | First upload or chat is very slow | The models were not downloaded beforehand and are downloading now (one time only). Wait, or run `python manage.py download_llm` first. |
@@ -441,6 +464,7 @@ These matter if the project goes anywhere beyond your own computer:
 | Django admin | http://127.0.0.1:8000/admin/ |
 | Activate venv (Windows) | `.\venv\Scripts\Activate.ps1` |
 | Activate venv (macOS/Linux) | `source venv/bin/activate` |
+| Windows: set up once / start / make admin | Double-click `setup.bat` / `start.bat` / `make-admin.bat` |
 | Start backend | `python manage.py runserver` |
 | Start frontend | `npm start` |
 | Update database tables | `python manage.py migrate` |

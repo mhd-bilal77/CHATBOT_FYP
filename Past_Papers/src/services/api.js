@@ -38,6 +38,53 @@ function jsonRequest(path, method, body) {
   });
 }
 
+/**
+ * POST with stream: true. The backend sends one JSON object per line while the AI writes:
+ * {"delta": text} pieces, then the finished result with "done": true, or {"error": message}.
+ * onText(textSoFar) is called as pieces arrive; resolves with the finished result.
+ */
+async function streamRequest(path, body, onText) {
+  const token = localStorage.getItem('authToken');
+  const res = await fetch(`${BASE_URL}${path}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Token ${token}` } : {}),
+    },
+    body: JSON.stringify({ ...body, stream: true }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: res.statusText }));
+    throw Object.assign(new Error(err.error || err.detail || 'API error'), { data: err, status: res.status });
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let soFar = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const event = JSON.parse(line);
+      if (event.error) throw new Error(event.error);
+      if (event.done) return event;
+      soFar += event.delta;
+      onText(soFar);
+    }
+  }
+  throw new Error('The connection closed before the answer was finished. Please try again.');
+}
+
+/** Raw text while the AI is still writing: hide the calculator's << >> markers. */
+export function readableDraft(text) {
+  return text.replace(/<<|>>/g, '');
+}
+
 function formRequest(path, method, formData) {
   return request(path, { method, body: formData });
 }
@@ -83,9 +130,13 @@ export const pastPapers = {
 // ── Chatbot ────────────────────────────────────────────────────────────────────
 export const chatbot = {
   send: (data) => jsonRequest('/chatbot/', 'POST', data),
+  // Shows the answer while it is written: onText(textSoFar); resolves with {response, mode}
+  stream: (data, onText) => streamRequest('/chatbot/', data, onText),
 };
 
 // ── Paper Generation ───────────────────────────────────────────────────────────
 export const paperGen = {
   generate: (data) => jsonRequest('/generate-paper/', 'POST', data),
+  // Shows the paper while it is written: onText(textSoFar); resolves with {generated_paper, paper_info}
+  stream: (data, onText) => streamRequest('/generate-paper/', data, onText),
 };

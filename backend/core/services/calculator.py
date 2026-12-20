@@ -192,14 +192,19 @@ _RANGE = re.compile(r'\d+-\d+')                       # 'pages 10-20', not a sub
 
 
 _RESULT_END = r'(?![\w²³^]|[.,]\d|\s*[+×*/÷^]|\s*-\s*\d)'
-# 'KE = 0.225 * 324' on one line and 'KE = 73.38 J' on the next (blank lines allowed between)
-# The sum is the whole right-hand side of its line, so powers and brackets are safe to include
-# here ('Area = 3.1416 × 7^2', 'KE = 1/2 * 0.45 * (18)^2'), unlike in a sum found mid-sentence.
-_TERM = rf'\(*[ \t]*{_PLAIN_NUM}[ \t]*\)*'
+# 'KE = 0.225 * 324' on one line and 'KE = 73.38 J' on the next. Between them only blank lines and
+# up to two short labels ending in ':' ('Calculate the area:'); a sentence between may mean the
+# later result is about something else, so it stops the check.
+# The sum is the whole right-hand side of its line, so powers, brackets and units are safe to include
+# here ('Area = 3.1416 × 7^2', 'KE = 1/2 * 0.45 * (18)^2', '3.1416 × (7 cm)^2'), unlike in a sum
+# found mid-sentence. safe_eval ignores the units.
+_TERM = rf'\(*[ \t]*{_PLAIN_NUM}(?:[ \t]*{_UNIT_WORD})?[ \t]*\)*'
+_LABEL_LINE = r'(?:[ \t]*|[^\n=\d]{1,60}:[ \t]*)\n'
 _TWO_LINE_SUM = re.compile(
     rf'^([ \t]*(?P<var>[A-Za-zΔ][\w]*)[ \t]*=[ \t]*)'
     rf'(?P<sum>{_TERM}(?:[ \t]*[+\-*/×÷^][ \t]*{_TERM})+)[ \t]*\n'
-    rf'(?P<gap>(?:[ \t]*\n)*[ \t]*(?P=var)[ \t]*=[ \t]*)(?P<res>-?{_PLAIN_NUM}){_RESULT_END}',
+    rf'(?P<gap>(?:[ \t]*\n)*(?:{_LABEL_LINE}){{0,2}}(?:[ \t]*\n)*[ \t]*(?P=var)[ \t]*=[ \t]*)'
+    rf'(?P<res>-?{_PLAIN_NUM}){_RESULT_END}',
     re.MULTILINE)
 
 

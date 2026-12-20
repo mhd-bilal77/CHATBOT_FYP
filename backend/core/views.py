@@ -1,9 +1,13 @@
 # core/views.py
+import json
 import os
 import logging
+import queue
 import re
+import threading
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
+from django.http import StreamingHttpResponse
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
@@ -38,6 +42,35 @@ def _index(doc, doc_type):
         return ('File saved, but no text could be read from this PDF (is it scanned images?). '
                 'The chatbot and paper generator cannot use it.')
     return None
+
+
+def stream_generation(work, error_prefix):
+    """Run work(on_text) -> dict in a background thread and send its progress as NDJSON lines:
+    {"delta": text} for each piece the model writes, then the dict with "done": true, or
+    {"error": message}. The page shows the pieces as they come and then the finished answer."""
+    events = queue.Queue()
+
+    def run():
+        try:
+            events.put({'done': True, **work(lambda text: events.put({'delta': text}))})
+        except LLMUnavailable as e:
+            events.put({'error': str(e)})
+        except Exception as e:
+            logger.exception(error_prefix)
+            events.put({'error': f'{error_prefix}: {e}'})
+
+    threading.Thread(target=run, daemon=True).start()
+
+    def lines():
+        while True:
+            event = events.get()
+            yield json.dumps(event) + '\n'
+            if 'delta' not in event:
+                return
+
+    response = StreamingHttpResponse(lines(), content_type='application/x-ndjson')
+    response['Cache-Control'] = 'no-cache'
+    return response
 
 
 def _with_warning(data, warning):
@@ -303,18 +336,26 @@ class ChatbotView(APIView):
                 logger.exception(f"Note search failed: {e}")
                 context_text = ''
 
-        system_prompt = _build_system_prompt(mode, user_class, context_text)
+        calculation = needs_calculator(message)
+        system_prompt = _build_system_prompt(mode, user_class, context_text, calculation)
 
-        try:
-            bot_response = generate(
+        def answer(on_text=None):
+            return generate(
                 [
                     {'role': 'system', 'content': system_prompt},
                     {'role': 'user', 'content': message},
                 ],
                 temperature=0.2,
                 max_tokens=CHAT_TOKEN_BUDGET,
+                calculator=calculation,
+                on_text=on_text,
             )
-            return Response({'response': bot_response, 'mode': mode})
+
+        if data.get('stream'):
+            return stream_generation(lambda on_text: {'response': answer(on_text), 'mode': mode},
+                                     'Chatbot error')
+        try:
+            return Response({'response': answer(), 'mode': mode})
         except LLMUnavailable as e:
             return Response({'error': str(e)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
         except Exception as e:
@@ -326,21 +367,43 @@ class ChatbotView(APIView):
 
 CHAT_TOKEN_BUDGET = 700
 
-_ANSWER_STYLE = """Work step by step: write the formula, put in the values with their units, then calculate.
+# Words that ask for a calculation even when the question has no digits ("calculate the speed in my notes")
+_CALCULATION_WORDS = re.compile(
+    r'\b(?:calculat\w*|comput\w*|solve\w*|work\s+out|find|how\s+(?:much|many|fast|far|long|high)|'
+    r'numerical\w*|percent\w*|average|total|sum)\b', re.I)
+
+
+def needs_calculator(message: str) -> bool:
+    """Whether to give the model the calculator text (~200 extra prompt tokens, ~8 s of reading on
+    a laptop CPU). Questions with no numbers and no calculation words, like "What is Newton's third
+    law?", don't need it."""
+    return bool(re.search(r'\d', message) or _CALCULATION_WORDS.search(message))
+
+_PLAIN_TEXT = "Write plain text only: no LaTeX, no Markdown tables; use symbols like ×, ÷, ^ and units such as m/s^2."
+_CALCULATION_STYLE = """Break the problem into numbered steps.
+Work step by step: write the formula, put in the values with their units, then calculate.
 Check that your final answer makes sense (size and units) before giving it.
-Write plain text only: no LaTeX, no Markdown tables; use symbols like ×, ÷, ^ and units such as m/s^2."""
+""" + _PLAIN_TEXT
+# Told to "write the formula ... then calculate" for every question, the model gave "What is inertia?"
+# a made-up formula (I = mv, which is momentum). Questions with nothing to calculate get this instead.
+_CONCEPT_STYLE = """Explain the idea in a few short sentences, then give one everyday example.
+Give a formula only if the topic really has one in the textbook; never invent one.
+""" + _PLAIN_TEXT
 
 
-def _build_system_prompt(mode: str, user_class: str, context_text: str) -> str:
+def _build_system_prompt(mode: str, user_class: str, context_text: str, calculation: bool = True) -> str:
+    """calculation: whether the question asks for working (needs_calculator); concept questions get
+    an explanation style without formulas to fill in."""
     base = "You are a careful teacher helping a school student with their coursework."
     if user_class:
         base += f" The student is in class {user_class}."
+    style = _CALCULATION_STYLE if calculation else _CONCEPT_STYLE
 
     if mode == 'GENERAL':
         return base + f"""
 
-Answer accurately, in simple language suited to the student. Break problems into numbered steps.
-{_ANSWER_STYLE}
+Answer accurately, in simple language suited to the student.
+{style}
 If you are not sure of a fact, say "I'm not sure" rather than guess.
 End with one short question to encourage further learning, and do not answer it yourself.
 """
@@ -358,7 +421,7 @@ Do not use outside knowledge.
 
 If the notes above do not contain the answer, say clearly that the notes don't cover it.
 Quote or point to the relevant part of the notes when answering.
-{_ANSWER_STYLE}
+{style}
 """
 
     return base
@@ -377,7 +440,8 @@ def paper_prompt_rules(num_questions: int) -> str:
 - Questions must be about the same topics/concepts as the past paper
 - Do NOT copy questions verbatim from the past paper
 - Vary question types: MCQ, short answer, and long answer
-- Label each question type: [MCQ] / [Short Answer] / [Long Answer]
+- Start each question with its number and then its type, like "1. [MCQ] ...", "2. [Short Answer] ...", "3. [Long Answer] ..."
+- Number the answers in the Answer Guidelines with the same numbers as their questions
 - In the Answer Guidelines, show the working of every numerical answer using the calculator
 - For each MCQ, the answer letter must be the option that matches the calculated value
 - Write plain text only: no LaTeX, no Markdown tables
@@ -479,7 +543,7 @@ After the questions, add a section "Answer Guidelines:" with brief model answers
 
 {paper_prompt_rules(num_questions)}"""
 
-        try:
+        def write_paper(on_text=None):
             generated_paper = generate(
                 [
                     {'role': 'system', 'content': 'You are a careful, accurate exam paper setter.'},
@@ -487,8 +551,9 @@ After the questions, add a section "Answer Guidelines:" with brief model answers
                 ],
                 temperature=0.4,
                 max_tokens=paper_token_budget(num_questions),
+                on_text=on_text,
             )
-            return Response({
+            return {
                 'generated_paper': trim_paper(generated_paper, num_questions),
                 'paper_info': {
                     'subject': paper.subject,
@@ -498,7 +563,12 @@ After the questions, add a section "Answer Guidelines:" with brief model answers
                     'difficulty': difficulty,
                     'num_questions': num_questions,
                 },
-            })
+            }
+
+        if data.get('stream'):
+            return stream_generation(write_paper, 'Paper generation failed')
+        try:
+            return Response(write_paper())
         except LLMUnavailable as e:
             return Response({'error': str(e)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
         except Exception as e:

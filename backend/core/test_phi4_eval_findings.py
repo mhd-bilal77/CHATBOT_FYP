@@ -62,6 +62,20 @@ class SumAndResultOnSeparateLinesTests(SimpleTestCase):
             with self.subTest(text=text):
                 self.assertEqual(finish_answer(text), text)
 
+    def test_units_in_the_sum_and_a_label_line_between(self):
+        # eval 2026-12-20, circle-area: 3.1416 × (7 cm)^2 worked out in the head as 155.936, with a
+        # label line between the sum and its result
+        text = ("Area = 3.1416 × (7 cm)^2\n\nCalculate the area:\nArea = 155.936 cm^2\n\n"
+                "Final answer: The area of the circle is 155.936 cm^2.")
+        self.assertEqual(finish_answer(text),
+                         "Area = 3.1416 × (7 cm)^2\n\nCalculate the area:\nArea = 153.9384 cm^2\n\n"
+                         "Final answer: The area of the circle is 153.9384 cm^2.")
+
+    def test_a_sentence_between_stops_the_check(self):
+        # the later result may be about something else: only blank or short label lines are skipped
+        text = "Area = 3.1416 × 7^2\nIf the radius doubles, the area grows four times\nArea = 615.75 cm^2"
+        self.assertEqual(finish_answer(text), text)
+
     def test_short_wrong_numbers_are_not_replaced_elsewhere(self):
         # '10' is too common to replace everywhere; only the sum's own line is fixed
         self.assertEqual(finish_answer("a = 20/5\na = 10 m/s^2\nIt took 10 s."),

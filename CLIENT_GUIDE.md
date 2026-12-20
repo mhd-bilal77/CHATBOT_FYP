@@ -23,90 +23,51 @@ accounts, and use it every day. No programming knowledge is needed: copy each co
 
 ## 2. One-time setup
 
-Do this once per computer. All commands are typed into **Windows PowerShell**: press the Windows key,
-type `PowerShell` and open it. Paste a command with a right-click, then press Enter.
+Do this once per computer.
 
 ### Step 1 — Install Python and Node.js
 
-Run these two commands, one at a time. Type **Y** if asked to accept the source agreements, and click
-**Yes** if Windows asks for permission:
+Open **Windows PowerShell** (press the Windows key, type `PowerShell` and open it), then run these two
+commands one at a time. Paste a command with a right-click, then press Enter. Type **Y** if asked to
+accept the source agreements, and click **Yes** if Windows asks for permission:
 
 ```
 winget install --id Python.Python.3.12 --exact
 winget install --id OpenJS.NodeJS.24 --exact
 ```
 
-Then allow PowerShell to run the setup tools (answer **Y** if asked):
+**Restart the computer** afterwards (or at least sign out and in again) so Windows finds the new
+programs.
 
-```
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
+### Step 2 — Get the app folder
 
-**Close PowerShell and open it again** so it finds the new programs.
-
-### Step 2 — Put the app folder in place
-
-Copy the app folder you received (the one containing the `backend` and `Past_Papers` folders) to
+Download the project from GitHub (green **Code** button, then **Download ZIP**) or use the folder you
+received. Unzip it and move the folder that contains `setup.bat`, `backend` and `Past_Papers` to
 `C:\Projects\CHATBOT_FYP`. Keep this short location: very long folder paths can make the setup fail.
 
-If the copy contains the folders `backend\venv` or `Past_Papers\node_modules`, delete them. They only
-work on the computer they were made on; the next steps rebuild them.
+### Step 3 — Run the setup
 
-### Step 3 — Set up the backend (the app's engine)
+Open the folder and double-click `setup.bat`. If Windows shows "Windows protected your PC", click
+**More info**, then **Run anyway**.
 
-Run these commands one at a time:
-
-```
-cd C:\Projects\CHATBOT_FYP\backend
-py -3.12 -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe manage.py migrate
-.\venv\Scripts\python.exe manage.py download_llm
-```
-
-The last command downloads the built-in AI (about 5 GB) and shows its progress. It can take 15–45
-minutes. If it stops because of a network problem, run it again: it continues where it left off. If
-the `llm_model` folder came with your copy, it finishes in a few seconds.
-
-### Step 4 — Set up the website
-
-```
-cd C:\Projects\CHATBOT_FYP\Past_Papers
-npm ci
-```
-
-This takes 1–3 minutes. Many yellow `npm warn` lines are normal; only a line starting with
-`npm error` means something went wrong.
+A black window shows each step: it installs the app's packages, creates its database and downloads the
+built-in AI (about 5 GB, 15–45 minutes). It ends with **Setup complete**. If it stops with an error
+(for example, the internet dropped), just double-click `setup.bat` again: it continues where it
+stopped.
 
 Setup is complete.
 
 ## 3. Starting the app (every day)
 
-The app has two parts that must both be running. Open **two PowerShell windows** and leave both open
-while the app is in use.
+Double-click `start.bat`. Two windows open, **the engine** and **the website**. Keep both open while
+the app is in use. After about a minute the browser opens http://localhost:3000 by itself; if it
+doesn't, open that address yourself. The AI needs about 20 more seconds to load before its first
+answer.
 
-**Window 1 — the engine.** Start this one first:
+The website window says "Compiled with warnings": that's normal. Only "Failed to compile" is a real
+error.
 
-```
-cd C:\Projects\CHATBOT_FYP\backend
-.\venv\Scripts\python.exe manage.py runserver
-```
-
-Wait until it shows `Starting development server at http://127.0.0.1:8000/` and, about 20 seconds
-later, `Built-in AI model ready`.
-
-**Window 2 — the website:**
-
-```
-cd C:\Projects\CHATBOT_FYP\Past_Papers
-npm start
-```
-
-The browser opens http://localhost:3000 by itself. If it doesn't, open that address yourself. The message
-"Compiled with warnings" is normal; only "Failed to compile" is a real error.
-
-**Stopping the app:** click in each window and press `Ctrl + C` (answer **Y** if asked), or simply close
-both windows.
+**Stopping the app:** close those two windows.
 
 Other computers cannot open the app: it is only available on the computer it runs on.
 
@@ -116,18 +77,12 @@ For safety, the sign-up page only creates **student** accounts. A teacher become
 
 1. With the app running, open http://localhost:3000, click **Sign Up**, and create an account with the
    teacher's name, email and a password of at least 6 characters (pick any class).
-2. In a **third** PowerShell window, run the following, putting the teacher's own email in place of
-   `teacher@school.com`:
-
-```
-cd C:\Projects\CHATBOT_FYP\backend
-.\venv\Scripts\python.exe manage.py make_admin teacher@school.com
-```
-
+2. Double-click `make-admin.bat`, type that email and press Enter.
 3. It replies "... is now an admin". Log in with that email: you'll see the **Admin Dashboard**.
 
 Repeat these steps for each teacher. Each email can have only one account, so a teacher who also wants
 a student account needs a second email.
+
 
 ## 5. Using the app as an admin
 
@@ -160,10 +115,11 @@ To log out, click your name at the top right and choose **Log Out**.
 
 ## 7. Good to know
 
-- **Answers take time.** The AI runs on the computer's own processor. A chatbot answer takes about
-  20 seconds to 1 minute. A practice paper takes about 1–2 minutes for 5 questions and about 4 minutes
-  for 10. Ask one question at a time.
-- **Keep the page open** until a practice paper appears. Closing or reloading the page loses it.
+- **Answers appear as they are written.** The AI runs on the computer's own processor. A chatbot answer
+  starts appearing after about 10–20 seconds and is finished in about half a minute. A practice paper
+  starts appearing after about 45 seconds and takes about 2–2½ minutes for 5 questions (the default).
+  Ask one question at a time.
+- **Keep the page open** until a practice paper is finished. Closing or reloading the page loses it.
 - **Choose 8 questions or fewer** per practice paper. Longer papers may have their answer guide cut
   short.
 - **Check answer guides before using them.** The app's calculator makes the arithmetic exact, but like
@@ -186,15 +142,15 @@ the app and copy them back. Always keep the two together.
 
 | What you see | What to do |
 |---|---|
-| The website says "Failed to fetch", or nothing happens when you log in | Window 1 (the engine) isn't running. Start it as in section 3. |
-| http://localhost:3000 doesn't open | Window 2 (the website) isn't running. Start it as in section 3. |
-| `running scripts is disabled on this system` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer Y, and try again. |
-| `py` or `npm` is not recognized | Close and reopen PowerShell. If it persists, repeat Step 1 of the setup. |
-| `That port is already in use` | The app is already running in another window. Use that one, or close it and start again. |
+| The website says "Failed to fetch", or nothing happens when you log in | The engine window isn't running. Close any app windows and double-click `start.bat` again. |
+| http://localhost:3000 doesn't open | The website window isn't running, or is still starting. Wait a minute, or run `start.bat` again. |
+| `setup.bat` says Python 3.12 or Node.js is not installed | Repeat Step 1 of the setup, restart the computer, then run `setup.bat` again. |
+| "Windows protected your PC" when opening a `.bat` file | Click **More info**, then **Run anyway**. |
+| `That port is already in use` | The app is already running in other windows. Use those, or close them and run `start.bat` again. |
 | The Admin Dashboard sends you back to the login page, or "Only an admin can do this" | You're not logged in as an admin. Make the account an admin (section 4) and log in again. |
 | "No text could be read from this PDF" | The PDF is a scan. Use a PDF whose text can be selected. |
-| The chatbot says "The built-in AI model could not run" | Stop the app, run the `download_llm` command from Step 3 again, then start the app. |
-| `no such table` | Run `.\venv\Scripts\python.exe manage.py migrate` inside the `backend` folder. |
+| The chatbot says "The built-in AI model could not run" | Close the app windows, run `setup.bat` again (it repairs the AI download), then `start.bat`. |
+| `no such table` | Run `setup.bat` again. |
 | A practice paper's answer guide stops part-way | Generate 8 questions or fewer. |
 | Answers are very slow | Close other heavy programs. Only one question is answered at a time. |
 
@@ -202,12 +158,11 @@ A full technical guide for developers is in `SETUP.pdf` in the same folder.
 
 ## Quick reference
 
-| Task | Command (in PowerShell) |
+| Task | What to do (in `C:\Projects\CHATBOT_FYP`) |
 |---|---|
-| Go to the engine folder | `cd C:\Projects\CHATBOT_FYP\backend` |
-| Start the engine | `.\venv\Scripts\python.exe manage.py runserver` |
-| Go to the website folder | `cd C:\Projects\CHATBOT_FYP\Past_Papers` |
-| Start the website | `npm start` |
-| Make an account an admin | `.\venv\Scripts\python.exe manage.py make_admin <email>` (in the engine folder) |
-| Stop either part | `Ctrl + C` in its window |
+| Set up, once (or repair) | Double-click `setup.bat` |
+| Start the app | Double-click `start.bat` |
+| Stop the app | Close the engine and website windows |
+| Make an account an admin | Double-click `make-admin.bat` and type the email |
 | Open the app | http://localhost:3000 |
+| Back up | Stop the app, copy `backend\db.sqlite3` and `backend\media` |

@@ -159,14 +159,37 @@ def _with_calculator(messages):
     return messages[:1] + [dict(m) for m in CALCULATOR_EXAMPLE] + messages[1:]
 
 
+def repetition_loop_start(text: str, min_period: int = 20, max_period: int = 300,
+                          repeats: int = 3) -> Optional[int]:
+    """If text ends with one block of 20–300 characters written `repeats` times in a row (a small
+    model stuck in a loop), the index where the second copy starts, so one copy is kept; else None.
+    Short repeats ("the the", "= 0.333") are ordinary text and are left alone."""
+    n = len(text)
+    window = text[n - repeats * min_period:] if n >= repeats * min_period else ''
+    # a tail that repeats in short units (blanks "_____", "= 2 = 2 = 2") is not a loop: leave it
+    if not window or any(window[q:] == window[:-q] for q in range(1, min_period)):
+        return None
+    for p in range(min_period, min(max_period, n // repeats) + 1):
+        tail = text[n - p:]
+        if all(text[n - (k + 1) * p:n - k * p] == tail for k in range(1, repeats)):
+            return n - (repeats - 1) * p
+    return None
+
+
 def run_with_calculator(next_piece: Callable[[], Optional[str]], inject: Callable[[str], None],
                         max_injections: int = 50) -> str:
     """Collect the model's text piece by piece. Each time a <<expression>> closes, evaluate it
     exactly and hand ' = result' to the model (inject) so it continues from the true value.
+    Stops early if the model starts repeating itself (in testing, a paper's last answer repeated
+    one phrase until the length limit: a minute of wasted writing).
     Returns the raw text, markers and injected results included."""
     text, handled, injections = '', 0, 0
     while (piece := next_piece()) is not None:
         text += piece
+        loop = repetition_loop_start(text)
+        if loop is not None:
+            logger.warning("Built-in model started repeating itself; stopped it")
+            return text[:loop].rstrip()
         while injections < max_injections:
             start = text.find('<<', handled)
             end = text.find('>>', start + 2) if start != -1 else -1
@@ -188,7 +211,7 @@ def run_with_calculator(next_piece: Callable[[], Optional[str]], inject: Callabl
     return text
 
 
-def _run_local(messages, temperature, max_tokens, calculator):
+def _run_local(messages, temperature, max_tokens, calculator, on_text=None):
     with _local_lock:
         og, model, tokenizer = _load_local()
         if calculator:
@@ -203,7 +226,8 @@ def _run_local(messages, temperature, max_tokens, calculator):
             top_p=0.9, top_k=40,
         )
         generator = og.Generator(model, params)
-        generator.append_tokens(input_tokens)
+        t0 = time.time()
+        generator.append_tokens(input_tokens)         # reading the prompt: ~0.04 s per token on a laptop CPU
         stream = tokenizer.create_stream()
         produced = [0]
 
@@ -212,11 +236,17 @@ def _run_local(messages, temperature, max_tokens, calculator):
                 return None
             generator.generate_next_token()
             produced[0] += 1
-            return stream.decode(generator.get_next_tokens()[0])
+            piece = stream.decode(generator.get_next_tokens()[0])
+            if on_text and piece:
+                on_text(piece)
+            return piece
 
         def inject(s):
             generator.append_tokens(tokenizer.encode(s))
+            if on_text:
+                on_text(s)
 
+        logger.warning(f"Built-in model: read {len(input_tokens)} prompt tokens in {time.time() - t0:.0f}s")
         t = time.time()
         raw = run_with_calculator(next_piece, inject, max_injections=50 if calculator else 0)
         del generator
@@ -226,11 +256,14 @@ def _run_local(messages, temperature, max_tokens, calculator):
 
 # ── Public API ─────────────────────────────────────────────────────────────────
 
-def generate(messages, temperature=0.7, max_tokens=2048, calculator=True):
+def generate(messages, temperature=0.7, max_tokens=2048, calculator=True, on_text=None):
     """messages: [{'role': 'system'|'user'|'assistant', 'content': str}, ...] -> answer text.
-    With calculator=True the model's calculations are computed exactly (see calculator.py)."""
+    With calculator=True the model's calculations are computed exactly (see calculator.py).
+    on_text, if given, receives each piece of raw text as it is written (calculator results
+    included), so the website can show the answer while it is being written; the returned
+    text is the finished, checked answer."""
     try:
-        raw = _run_local(messages, temperature, max_tokens, calculator)
+        raw = _run_local(messages, temperature, max_tokens, calculator, on_text=on_text)
         return finish_answer(raw) if calculator else raw
     except Exception as e:
         logger.exception("Built-in model failed")

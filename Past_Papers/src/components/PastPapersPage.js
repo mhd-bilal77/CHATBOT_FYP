@@ -1,7 +1,7 @@
 // src/components/PastPapersPage.jsx
 import React, { useState, useEffect } from 'react';
 import './pastpapers.css';
-import { pastPapers as papersApi, paperGen } from '../services/api';
+import { pastPapers as papersApi, paperGen, readableDraft } from '../services/api';
 
 const SUBJECTS = [
   'Chemistry', 'Biology', 'Computer', 'Maths', 'English',
@@ -22,7 +22,10 @@ const PastPapersPage = () => {
 
   // Paper generation state
   const [difficulty, setDifficulty] = useState('medium');
-  const [numQuestions, setNumQuestions] = useState(10);
+  // 5 takes about 1–2 minutes on a laptop CPU; above ~8 the answer guide can be cut short
+  const [numQuestions, setNumQuestions] = useState(5);
+  // The paper so far, shown while the AI is still writing it
+  const [paperDraft, setPaperDraft] = useState('');
   const [generating, setGenerating] = useState(false);
   const [generatedPaper, setGeneratedPaper] = useState(null);
   const [genError, setGenError] = useState(null);
@@ -62,18 +65,20 @@ const PastPapersPage = () => {
     setGenerating(true);
     setGeneratedPaper(null);
     setGenError(null);
+    setPaperDraft('');
 
     try {
-      const result = await paperGen.generate({
+      const result = await paperGen.stream({
         past_paper_id: selectedPaper.id,
         difficulty,
         num_questions: numQuestions,
-      });
+      }, (soFar) => setPaperDraft(readableDraft(soFar)));
       setGeneratedPaper(result);
     } catch (e) {
       setGenError(e.message || 'Paper generation failed. Please try again.');
     } finally {
       setGenerating(false);
+      setPaperDraft('');
     }
   };
 
@@ -246,12 +251,15 @@ const PastPapersPage = () => {
                       <label>Number of Questions: <strong>{numQuestions}</strong></label>
                       <input
                         type="range"
-                        min={5}
-                        max={30}
+                        min={1}
+                        max={10}
                         value={numQuestions}
                         onChange={(e) => setNumQuestions(Number(e.target.value))}
                         className="questions-slider"
                       />
+                      <p className="generate-desc">
+                        5 questions take about 1–2 minutes. Up to 8 get a complete answer guide.
+                      </p>
                     </div>
 
                     <button
@@ -270,6 +278,19 @@ const PastPapersPage = () => {
                   {genError && (
                     <div className="gen-error">
                       <p>❌ {genError}</p>
+                    </div>
+                  )}
+
+                  {generating && (
+                    <div className="gen-result">
+                      <div className="gen-result-header">
+                        <h4>
+                          {paperDraft
+                            ? 'Writing your paper… (keep this page open)'
+                            : 'Reading the past paper… the first questions appear in under a minute'}
+                        </h4>
+                      </div>
+                      {paperDraft && <pre className="gen-result-text">{paperDraft}</pre>}
                     </div>
                   )}
 

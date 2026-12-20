@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './chatbot.css';
 import MessageBubble from './MessageBubble';
 import AnimatedBot from './AnimatedBot';
-import { chatbot as chatbotApi, notes as notesApi } from '../services/api';
+import { chatbot as chatbotApi, notes as notesApi, readableDraft } from '../services/api';
 
 const TABS = { GENERAL: 'GENERAL', RAG: 'RAG' };
 
@@ -30,6 +30,8 @@ const ChatbotPage = () => {
 
   const [inputValue, setInputValue] = useState('');
   const [isBotTyping, setIsBotTyping] = useState(false);
+  // The answer so far, shown while the AI is still writing it
+  const [draft, setDraft] = useState('');
 
   // RAG: list of available notes & selected ones
   const [availableNotes, setAvailableNotes] = useState([]);
@@ -41,7 +43,7 @@ const ChatbotPage = () => {
   // Auto-scroll
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, activeTab, isBotTyping]);
+  }, [messages, activeTab, isBotTyping, draft]);
 
   // Load notes when RAG tab opens
   useEffect(() => {
@@ -100,7 +102,7 @@ const ChatbotPage = () => {
         selected_note_ids: activeTab === TABS.RAG ? selectedNoteIds : [],
       };
 
-      const data = await chatbotApi.send(payload);
+      const data = await chatbotApi.stream(payload, (soFar) => setDraft(readableDraft(soFar)));
 
       let cleanText = data.response
         .replace(/â€™/g, "'")
@@ -119,6 +121,7 @@ const ChatbotPage = () => {
       });
     } finally {
       setIsBotTyping(false);
+      setDraft('');
     }
   };
 
@@ -165,7 +168,9 @@ const ChatbotPage = () => {
             {currentMessages.map((msg) => (
               <MessageBubble key={msg.id} sender={msg.sender} text={msg.text} />
             ))}
-            {isBotTyping && <MessageBubble sender="bot" isTyping text="Typing…" />}
+            {isBotTyping && (draft
+              ? <MessageBubble sender="bot" text={draft} />
+              : <MessageBubble sender="bot" isTyping text="Typing…" />)}
             <div ref={messagesEndRef} />
           </div>
 

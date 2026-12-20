@@ -69,9 +69,12 @@ class ChatbotQuerySerializer(serializers.Serializer):
         default=list
     )
     user_class = serializers.CharField(required=False, allow_blank=True)
+    stream = serializers.BooleanField(default=False)   # send the answer piece by piece as it is written
 
 
 class PaperGenerationSerializer(serializers.Serializer):
     past_paper_id = serializers.UUIDField()
     difficulty = serializers.ChoiceField(choices=['easy', 'medium', 'hard'])
-    num_questions = serializers.IntegerField(default=10, min_value=1, max_value=30)
+    # 5 by default: about 1–2 minutes on a laptop CPU; above ~8 the answer guide can be cut short
+    num_questions = serializers.IntegerField(default=5, min_value=1, max_value=30)
+    stream = serializers.BooleanField(default=False)   # send the paper piece by piece as it is written

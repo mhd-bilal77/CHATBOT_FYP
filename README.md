@@ -6,7 +6,8 @@ A study website for class 9 and 10 students, built as a final-year project:
 - **Practice papers:** generates new practice papers, with an answer guide, from uploaded past papers.
 - **Admin dashboard:** teachers upload, edit and delete notes and past papers.
 
-Everything runs on the computer itself: a built-in AI model (Microsoft Phi-4-mini, int4 ONNX) with an
+Answers are shown as they are written: a chat answer starts appearing after about 7–20 seconds, a
+5-question practice paper after about 45 seconds, on a laptop CPU. Everything runs on the computer itself: a built-in AI model (Microsoft Phi-4-mini, int4 ONNX) with an
 exact calculator for its arithmetic, and a local search model for the notes. No API keys and no online
 services; internet is needed only once, to install packages and download the models.
 
@@ -20,7 +21,14 @@ services; internet is needed only once, to install packages and download the mod
 - **Clients and teachers:** follow [Client_Setup_Guide.pdf](Client_Setup_Guide.pdf) (Windows, step by step).
 - **Developers:** see [SETUP.md](SETUP.md) for the full setup, settings, tests and troubleshooting.
 
-In short (Windows, from the project folder):
+**Quickest way on Windows:** install Python 3.12 and Node.js 24, download this repository
+(**Code → Download ZIP**), unzip it to a short path such as `C:\Projects\CHATBOT_FYP`, then:
+
+1. Double-click **`setup.bat`** once (about an hour, mostly the one-time 5 GB AI download).
+2. Double-click **`start.bat`** whenever you want to use the app. It opens http://localhost:3000.
+3. Sign up, then double-click **`make-admin.bat`** to make a teacher's account an admin.
+
+The same by hand (from the project folder):
 
 ```
 cd backend

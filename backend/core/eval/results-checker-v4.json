@@ -1,0 +1,128 @@
+[
+  {
+    "id": "acceleration",
+    "question": "A car starts from rest and reaches a velocity of 20 m/s in 5 seconds. What is its acceleration in m/s^2?",
+    "answer": "The formula for acceleration (a) is a = (v - u) / t\n\nSubstitute the values:\na = (20 m/s - 0 m/s) / 5 s = 4 m/s^2\n\nFinal answer: The car's acceleration is 4 m/s^2.",
+    "passed": true,
+    "seconds": 46
+  },
+  {
+    "id": "force",
+    "question": "A force acts on a 12 kg box and gives it an acceleration of 2.5 m/s^2. What is the force in newtons?",
+    "answer": "The formula to calculate force is F = m × a\nSubstitute the values into the formula:\nF = 12 kg × 2.5 m/s^2\nF = 12 × 2.5 = 30 N\n\nFinal answer: The force acting on the box is 30 Newtons.",
+    "passed": true,
+    "seconds": 30
+  },
+  {
+    "id": "kinetic-energy",
+    "question": "Find the kinetic energy in joules of a 2 kg ball moving at 3 m/s.",
+    "answer": "The kinetic energy in joules of a 2 kg ball moving at 3 m/s is calculated as follows:\n\nKE = 1/2 × m × v^2\nKE = 1/2 × 2 kg × (3 m/s)^2\nKE = 1/2 × 2 kg × 9 (m^2/s^2)\nKE = 9 J\n\nFinal answer: The kinetic energy of the 2 kg ball is 9 J.",
+    "passed": true,
+    "seconds": 34
+  },
+  {
+    "id": "speed",
+    "question": "A bus travels 150 km in 2.5 hours. What is its average speed in km/h?",
+    "answer": "The formula for average speed is distance divided by time.\nThe distance the bus traveled is 150 km and the time taken is 2.5 hours.\nSo the average speed is 150 km / 2.5 h = 60 km/h.\n\nFinal answer: The average speed of the bus is 60 km/h.",
+    "passed": true,
+    "seconds": 29
+  },
+  {
+    "id": "moles-water",
+    "question": "How many moles are there in 36 g of water (H2O)? Use H = 1 and O = 16.",
+    "answer": "The molar mass of water (H2O) is calculated by adding the molar masses of hydrogen and oxygen. Since hydrogen has an atomic mass of 1 and oxygen has an atomic mass of 16, the molar mass of water is:\n\n(2 * 1) + (1 * 16) = 2 + 16 = 18 g/mol\n\nThe number of moles in 36 g of water can be calculated by the formula:\n\nNumber of moles = mass (in grams) / molar mass (in g/mol)\n\nNumber of moles = 36 g / 18 g/mol = 2 moles\n\nFinal answer: There are 2 moles in 36 g of water.",
+    "passed": true,
+    "seconds": 42
+  },
+  {
+    "id": "density",
+    "question": "An object has a mass of 250 g and a volume of 50 cm^3. What is its density in g/cm^3?",
+    "answer": "The formula for density is d = m/V\n\nSubstitute the values in the formula and calculate the result:\n\nd = 250 g / 50 cm^3 = 5 g/cm^3\n\nFinal answer: The density of the object is 5 g/cm^3.",
+    "passed": true,
+    "seconds": 29
+  },
+  {
+    "id": "percent",
+    "question": "What is 15% of 640?",
+    "answer": "The formula to calculate 15% of 640 is:\nFinal answer: 96",
+    "passed": true,
+    "seconds": 21
+  },
+  {
+    "id": "circle-area",
+    "question": "Find the area of a circle of radius 7 cm, using pi = 3.1416. Give the answer in cm^2.",
+    "answer": "The area of a circle is calculated by the formula:\nArea = pi × r^2\n\nSubstitute the values:\nArea = 3.1416 × 7^2\nArea = 153.9384 cm^2\n\nFinal answer: The area of the circle is 153.9384 cm^2.",
+    "passed": true,
+    "seconds": 30
+  },
+  {
+    "id": "force-hard",
+    "question": "A car of mass 1,250 kg accelerates at 3.4 m/s^2. What is the net force on it in newtons?",
+    "answer": "The formula to calculate force is F = m × a\n\nSubstitute the values:\nF = 1,250 kg × 3.4 m/s^2\n\nCalculate the force:\nF = 1,250 × 3.4 = 4250 N\n\nFinal answer: The net force on the car is 4250 Newtons.",
+    "passed": true,
+    "seconds": 30
+  },
+  {
+    "id": "kinetic-energy-hard",
+    "question": "Find the kinetic energy in joules of a 0.45 kg ball moving at 18 m/s.",
+    "answer": "KE = 1/2 × m × v^2\nKE = 0.5 × 0.45 × (18)^2 = 72.9 J\n\nFinal answer: The kinetic energy of the ball is 72.9 J.",
+    "passed": true,
+    "seconds": 26
+  },
+  {
+    "id": "charge",
+    "question": "A current of 0.75 A flows through a wire for 4 minutes. How much charge flows, in coulombs?",
+    "answer": "Current (I) = 0.75 A\nTime (t) = 4 minutes = 240 seconds (since 1 minute = 60 seconds)\n\nCharge (Q) = I × t\nQ = 0.75 × 240 = 180 C\n\nFinal answer: The charge that flows through the wire is 180 C.",
+    "passed": true,
+    "seconds": 30
+  },
+  {
+    "id": "heat",
+    "question": "0.4 kg of water is heated from 23.5 °C to 87.2 °C. The specific heat capacity of water is 4200 J/(kg °C). How much heat is absorbed, in joules?",
+    "answer": "The formula to calculate the heat absorbed (q) is:\nq = m × c × ΔT\n\nWhere:\n- m is the mass of the substance (0.4 kg of water)\n- c is the specific heat capacity of the substance (4200 J/(kg °C) for water)\n- ΔT is the change in temperature (87.2 °C - 23.5 °C)\n\nLet's calculate the values step by step:\n\nΔT = 87.2 °C - 23.5 °C = 63.7 °C\n\nNow let's calculate q:\n\nq = 0.4 kg × 4200 J/(kg °C) × 63.7 °C\n\nq = 106904 J\n\nFinal answer: The heat absorbed by the water is 106904 J.",
+    "passed": true,
+    "seconds": 47
+  },
+  {
+    "id": "parallel-resistors",
+    "question": "Resistors of 12 ohms and 18 ohms are connected in parallel. What is the equivalent resistance in ohms?",
+    "answer": "The formula for equivalent resistance in parallel is 1/Re = 1/R1 + 1/R2\n\nSubstitute the values and calculate:\n1/Re = 1/12 + 1/18\n1/Re = 0.0833 + 0.0556\n1/Re = 0.1389\n\nNow calculate the equivalent resistance:\nRe = 1 / 0.1389 = 7.2 ohms (rounded to 1 decimal place)\n\nFinal answer: The equivalent resistance of the resistors in parallel is 7.2 ohms.",
+    "passed": true,
+    "seconds": 38
+  },
+  {
+    "id": "percent-hard",
+    "question": "What is 17.5% of 2,480?",
+    "answer": "The formula to calculate a percentage of a number is:\n(percentage / 100) * number\n\nLet's calculate 17.5% of 2,480:\n(17.5 / 100) * 2480 = 0.175 * 2480 = 434\n\nFinal answer: 17.5% of 2,480 is 434.",
+    "passed": true,
+    "seconds": 30
+  },
+  {
+    "id": "unit-of-force",
+    "question": "What is the SI unit of force?",
+    "answer": "The SI unit of force is the Newton (N). It's like the measurement you'd use to describe the force of pushing or pulling objects. For instance, when you kick a soccer ball, the force you exert to move the ball is measured in Newtons. Final answer: ...",
+    "passed": true,
+    "seconds": 16
+  },
+  {
+    "id": "powerhouse",
+    "question": "Which part of the cell is called the powerhouse of the cell?",
+    "answer": "The powerhouse of the cell is the mitochondrion. Mitochondria generate most of the cell's supply of adenosine triphosphate (ATP), which is used as a source of chemical energy. Imagine a power plant in a factory producing energy to keep the factory running – mitochondria do the same thing for our cells.\n\nFinal answer: The mitochondrion is the powerhouse of the cell.",
+    "passed": true,
+    "seconds": 21
+  },
+  {
+    "id": "water-formula",
+    "question": "What is the chemical formula of water?",
+    "answer": "The chemical formula of water is H2O. This means each water molecule consists of two hydrogen atoms and one oxygen atom. Imagine a small train made of two carriages (hydrogen atoms) connected to a large car (oxygen atom); this small train would be like a single molecule of water.\n\nFinal answer: ...",
+    "passed": true,
+    "seconds": 18
+  },
+  {
+    "id": "third-law",
+    "question": "State Newton's third law of motion.",
+    "answer": "Newton's third law of motion states that for every action, there is an equal and opposite reaction. This means that whenever one object exerts a force on a second object, the second object exerts a force of the same magnitude but in the opposite direction on the first object.\n\nFinal answer: Newton's third law simply means forces always come in pairs.",
+    "passed": true,
+    "seconds": 18
+  }
+]
