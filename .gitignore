@@ -1,0 +1,30 @@
+# Settings and secrets: each machine makes its own (see SETUP.md section 7)
+.env
+.env.*
+
+# Built per machine: recreated by pip / npm (SETUP.md sections 6 and 8)
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+Past_Papers/build/
+
+# Built-in AI and search models, ~5 GB: fetched by `python manage.py download_llm`
+backend/llm_model/
+
+# Data from running the app: accounts, uploaded PDFs, backups
+backend/db.sqlite3
+backend/db.sqlite3*
+*.bak
+backend/media/
+
+# Local tools and editor files
+.superpowers/
+.claude/
+.pdfenv-tmp/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

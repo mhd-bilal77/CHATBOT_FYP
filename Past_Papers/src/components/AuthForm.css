@@ -1,0 +1,399 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.auth-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Left Side - Image Section */
+.auth-left {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" style="stop-color:%23667eea;stop-opacity:1" /><stop offset="100%" style="stop-color:%23764ba2;stop-opacity:1" /></radialGradient></defs><rect width="100%" height="100%" fill="url(%23a)"/><path d="M0,800 C200,700 400,900 600,800 C800,700 1000,900 1000,800 L1000,1000 L0,1000 Z" fill="rgba(0,0,0,0.1)"/></svg>');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  color: white;
+}
+
+.back-button {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.logo {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.auth-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 400px;
+}
+
+.auth-content h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.auth-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.dots-indicator {
+  display: flex;
+  gap: 0.5rem;
+  align-self: flex-start;
+  margin-top: 0.5rem; /* Add this line to create space above */
+}
+
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: white;
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Right Side - Form Section */
+.auth-right {
+  flex: 1;
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+  color: white;
+}
+
+.back-to-website {
+  text-align: right;
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  color: #8b8b9a;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.back-link:hover {
+  color: white;
+}
+
+.form-header {
+  margin-bottom: 2rem;
+}
+
+.form-header h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-header p {
+  color: #8b8b9a;
+  font-size: 0.9rem;
+}
+
+.switch-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-left: 0.25rem;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.switch-btn:hover {
+  color: #764ba2;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-group {
+  position: relative;
+  flex: 1;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 1rem;
+  background: #2a2a3e;
+  border: 1px solid #3a3a4e;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-group input::placeholder {
+  color: #8b8b9a;
+}
+
+.input-group select {
+  cursor: pointer;
+}
+
+.input-group select option {
+  background: #2a2a3e;
+  color: white;
+}
+
+.input-group.error input,
+.input-group.error select {
+  border-color: #ff6b6b;
+}
+
+.input-group input.error,
+.input-group select.error {
+  border-color: #ff6b6b;
+}
+
+.error-message {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.password-toggle:hover {
+  opacity: 1;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+
+@media (max-width: 480px) {
+  .auth-left {
+    min-height: 30vh;
+    padding: 0.75rem;
+  }
+  
+  .auth-content h1 {
+    font-size: 1.5rem;
+  }
+  
+  .form-container {
+    max-width: 100%;
+  }
+  
+  .auth-right {
+    padding: 0.75rem;
+  }
+  
+  .input-group input,
+  .input-group select {
+    padding: 0.75rem;
+  }
+  
+  .submit-btn {
+    padding: 0.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .auth-content h1 {
+    font-size: 3rem;
+  }
+  
+  .form-container {
+    max-width: 450px;
+  }
+}
+/* Add this to your existing AuthForm.css file */
+
+.input-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.input-row .input-group {
+  flex: 1;
+}
+
+/* Make sure the error messages don't break the layout in rows */
+.input-row .input-group .error-message {
+  position: absolute;
+  bottom: -1.2rem;
+  left: 0;
+  width: 100%;
+  font-size: 0.75rem;
+}
+
+.input-row .input-group {
+  margin-bottom: 1.5rem; /* Extra space for error messages */
+}
+
+/* Responsive adjustments for input rows */
+@media (max-width: 768px) {
+  .input-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .input-row .input-group {
+    margin-bottom: 1rem;
+  }
+}
+.auth-container {
+  display: flex;
+  flex-direction: row; /* Aligns elements in a row */
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.auth-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* For absolute positioning of robot */
+}
+
+.robot-image {
+  position: absolute; /* Positioning the image */
+  right: 100%; /* Adjust to be a little away from the right */
+  bottom: 10%; /* Adjust to be below the header */
+  width: 350px; /* Responsive size */
+  height: auto; /* Maintain aspect ratio */
+}
+
+.auth-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align text to the left */
+}
+
+.dots-indicator {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .auth-container {
+    flex-direction: column; /* Stack elements on smaller screens */
+  }
+
+  .robot-image {
+    position: relative; /* Change to relative for smaller screens */
+    width: 100px; /* Smaller size for mobile */
+    margin-top: 20px; /* Space above the image */
+    right: auto; /* Reset right positioning */
+    bottom: auto; /* Reset bottom positioning */
+  }
+
+  .auth-left, .auth-right {
+    padding: 10px; /* Less padding for smaller screens */
+  }
+}

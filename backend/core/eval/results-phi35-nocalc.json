@@ -1,0 +1,128 @@
+[
+  {
+    "id": "acceleration",
+    "question": "A car starts from rest and reaches a velocity of 20 m/s in 5 seconds. What is its acceleration in m/s^2?",
+    "answer": "Step 1: Identify the known values.\n- Initial velocity (u) = 0 m/s (since the car starts from rest)\n- Final velocity (v) = 20 m/s\n- Time (t) = 5 seconds\n\nStep 2: Use the formula for acceleration (a), which is the change in velocity divided by time.\na = (v - u) / t\n\nStep 3: Substitute the known values into the formula.\na = (20 m/s - 0 m/s) / 5 s\n\nStep 4: Calculate the acceleration.\na = 20 m/s / 5 s\na = 4 m/s^2\n\nFinal answer: The car's acceleration is 4 m/s^2.\n\nNow, think about how the car's speed changes over time. How does this acceleration compare to a car that accelerates from 0 to 30 m/s in the same amount of time?",
+    "passed": true,
+    "seconds": 57
+  },
+  {
+    "id": "force",
+    "question": "A force acts on a 12 kg box and gives it an acceleration of 2.5 m/s^2. What is the force in newtons?",
+    "answer": "Step 1: Identify the known values.\n- Mass (m) of the box = 12 kg\n- Acceleration (a) of the box = 2.5 m/s^2\n\nStep 2: Recall Newton's second law of motion, which states that force (F) is equal to mass (m) multiplied by acceleration (a). The formula is:\n\nF = m × a\n\nStep 3: Substitute the known values into the formula.\n\nF = 12 kg × 2.5 m/s^2\n\nStep 4: Calculate the force.\n\nF = 30 kg·m/s^2\n\nStep 5: Convert the force into newtons (N). In this case, since 1 kg·m/s^2 is equivalent to 1 newton (N), the force is already in the correct units.\n\nFinal answer: The force acting on the box is 30 N.\n\nNow, consider how this force would change if the mass of the box were different. What would happen to the force if the mass doubled?",
+    "passed": true,
+    "seconds": 51
+  },
+  {
+    "id": "kinetic-energy",
+    "question": "Find the kinetic energy in joules of a 2 kg ball moving at 3 m/s.",
+    "answer": "Step 1: Understand the formula for kinetic energy (KE).\nThe formula for kinetic energy is KE = (1/2)mv^2, where m is the mass of the object and v is its velocity.\n\nStep 2: Identify the given values.\nMass (m) = 2 kg\nVelocity (v) = 3 m/s\n\nStep 3: Plug the values into the formula.\nKE = (1/2) * 2 kg * (3 m/s)^2\n\nStep 4: Calculate the velocity squared.\n(3 m/s)^2 = 9 m^2/s^2\n\nStep 5: Multiply the mass, (1/2), and the velocity squared.\nKE = (1/2) * 2 kg * 9 m^2/s^2\n\nStep 6: Simplify the expression.\nKE = 1 kg * 9 m^2/s^2\n\nStep 7: Calculate the final kinetic energy.\nKE = 9 J (Joules)\n\nFinal answer: The kinetic energy of a 2 kg ball moving at 3 m/s is 9 Joules.\n\nNow, let's think about how this energy could change if the ball's speed increased. What would happen to the kinetic energy if the velocity doubled?",
+    "passed": true,
+    "seconds": 60
+  },
+  {
+    "id": "speed",
+    "question": "A bus travels 150 km in 2.5 hours. What is its average speed in km/h?",
+    "answer": "Step 1: Understand the formula for average speed.\nThe formula for average speed is:\n\nAverage Speed = Total Distance / Total Time\n\nStep 2: Identify the given values.\nTotal Distance = 150 km\nTotal Time = 2.5 hours\n\nStep 3: Plug the values into the formula.\nAverage Speed = 150 km / 2.5 hours\n\nStep 4: Perform the calculation.\nAverage Speed = 60 km/h\n\nFinal answer: The bus's average speed is 60 km/h.\n\nNow, think about how the speed of the bus would change if it traveled the same distance in a different amount of time. What would happen to the average speed if the time increased?",
+    "passed": true,
+    "seconds": 37
+  },
+  {
+    "id": "moles-water",
+    "question": "How many moles are there in 36 g of water (H2O)? Use H = 1 and O = 16.",
+    "answer": "Step 1: Determine the molar mass of water (H2O).\nThe molar mass is calculated by adding the atomic masses of each element in the compound. For water, we have 2 hydrogen atoms (H) and 1 oxygen atom (O).\n\nMolar mass of H = 1 g/mol (given)\nMolar mass of O = 16 g/mol (given)\n\nStep 2: Calculate the molar mass of water (H2O).\nMolar mass of H2O = (2 × Molar mass of H) + (1 × Molar mass of O)\nMolar mass of H2O = (2 × 1 g/mol) + (1 × 16 g/mol)\nMolar mass of H2O = 2 g/mol + 16 g/mol\nMolar mass of H2O = 18 g/mol\n\nStep 3: Calculate the number of moles in 36 g of water (H2O).\nTo find the number of moles, we use the formula:\n\nNumber of moles = Mass of the substance (g) / Molar mass of the substance (g/mol)\n\nNumber of moles of H2O = 36 g / 18 g/mol\n\nStep 4: Perform the calculation.\nNumber of moles of H2O = 36 g / 18 g/mol\nNumber of moles of H2O = 2 moles\n\nFinal answer: There are 2 moles of water (H2O) in 36 grams.\n\nNow, let's think about a related question: If you have 18 grams of water (H2O), how many moles would that be?",
+    "passed": true,
+    "seconds": 79
+  },
+  {
+    "id": "density",
+    "question": "An object has a mass of 250 g and a volume of 50 cm^3. What is its density in g/cm^3?",
+    "answer": "Step 1: Understand the formula for density.\nDensity (ρ) is calculated using the formula:\nρ = mass (m) / volume (V)\n\nStep 2: Identify the given values.\nMass (m) = 250 g\nVolume (V) = 50 cm³\n\nStep 3: Plug the values into the formula.\nρ = 250 g / 50 cm³\n\nStep 4: Perform the calculation.\nρ = 5 g/cm³\n\nFinal answer: The density of the object is 5 g/cm³.\n\nNow, think about how the density would change if the volume was halved. What would happen to the density?",
+    "passed": true,
+    "seconds": 36
+  },
+  {
+    "id": "percent",
+    "question": "What is 15% of 640?",
+    "answer": "Step 1: Convert the percentage to a decimal.\nTo find 15% of a number, you first convert the percentage to a decimal by dividing it by 100. So, 15% becomes 0.15.\n\nStep 2: Multiply the decimal by the given number.\nNow, multiply the decimal (0.15) by the given number (640) to find 15% of 640.\n\n0.15 × 640 = 96\n\nFinal answer: 15% of 640 is 96.\n\nTo encourage further learning, consider this question: If you were to increase 640 by 15%, what would the new total be?",
+    "passed": true,
+    "seconds": 39
+  },
+  {
+    "id": "circle-area",
+    "question": "Find the area of a circle of radius 7 cm, using pi = 3.1416. Give the answer in cm^2.",
+    "answer": "Step 1: Understand the formula for the area of a circle.\nThe formula for the area (A) of a circle is A = πr^2, where r is the radius of the circle.\n\nStep 2: Identify the given values.\nThe radius (r) of the circle is given as 7 cm, and we are using the value of π as 3.1416.\n\nStep 3: Plug the values into the formula.\nA = πr^2\nA = 3.1416 × (7 cm)^2\n\nStep 4: Calculate the area.\nA = 3.1416 × (49 cm^2)\nA ≈ 153.9384 cm^2\n\nFinal answer: The area of the circle is approximately 153.94 cm^2.\n\nTo encourage further learning, consider this question:\nIf the radius of the circle is doubled, how does the area change? (Hint: Use the formula A = πr^2 and compare the new area with the original one.)",
+    "passed": true,
+    "seconds": 49
+  },
+  {
+    "id": "force-hard",
+    "question": "A car of mass 1,250 kg accelerates at 3.4 m/s^2. What is the net force on it in newtons?",
+    "answer": "Step 1: Identify the known values.\n- Mass (m) of the car = 1,250 kg\n- Acceleration (a) of the car = 3.4 m/s^2\n\nStep 2: Recall Newton's second law of motion, which states that the net force (F) acting on an object is equal to the mass (m) of the object multiplied by its acceleration (a). The formula is:\n\nF = m × a\n\nStep 3: Substitute the known values into the formula.\n\nF = 1,250 kg × 3.4 m/s^2\n\nStep 4: Calculate the net force.\n\nF = 4,250 kg·m/s^2\n\nSince 1 kg·m/s^2 is equivalent to 1 newton (N), we can convert the result to newtons.\n\nF = 4,250 N\n\nFinal answer: The net force on the car is 4,250 newtons.\n\nNow, think about how the force would change if the car's mass or acceleration were different. What would happen to the net force in those scenarios?",
+    "passed": true,
+    "seconds": 54
+  },
+  {
+    "id": "kinetic-energy-hard",
+    "question": "Find the kinetic energy in joules of a 0.45 kg ball moving at 18 m/s.",
+    "answer": "Step 1: Understand the formula for kinetic energy (KE)\nThe formula for kinetic energy is KE = (1/2)mv^2, where m is the mass of the object and v is its velocity.\n\nStep 2: Identify the given values\nMass (m) = 0.45 kg\nVelocity (v) = 18 m/s\n\nStep 3: Plug the values into the formula\nKE = (1/2) * 0.45 kg * (18 m/s)^2\n\nStep 4: Calculate the velocity squared\n(18 m/s)^2 = 324 m^2/s^2\n\nStep 5: Multiply the mass, 1/2, and the velocity squared\nKE = (1/2) * 0.45 kg * 324 m^2/s^2\nKE = 0.225 kg * 324 m^2/s^2\n\nStep 6: Calculate the kinetic energy\nKE = 72.9 kg*m^2/s^2\n\nStep 7: Convert the units to joules (J)\nSince 1 kg*m^2/s^2 is equal to 1 joule (J), the kinetic energy is:\n\nKE = 72.9 J\n\nFinal answer: The kinetic energy of the 0.45 kg ball moving at 18 m/s is 72.9 joules.\n\nNow, think about how the kinetic energy would change if the ball's speed doubled. What would be the new kinetic energy?",
+    "passed": true,
+    "seconds": 67
+  },
+  {
+    "id": "charge",
+    "question": "A current of 0.75 A flows through a wire for 4 minutes. How much charge flows, in coulombs?",
+    "answer": "Step 1: Understand the relationship between current, charge, and time.\nThe formula that relates current (I), charge (Q), and time (t) is:\n\nQ = I × t\n\nwhere Q is the charge in coulombs (C), I is the current in amperes (A), and t is the time in seconds (s).\n\nStep 2: Convert the given time from minutes to seconds.\nWe have 4 minutes, and we need to convert this to seconds because the standard unit of time in this formula is seconds.\n\n4 minutes × (60 seconds/1 minute) = 240 seconds\n\nStep 3: Plug in the values into the formula.\nNow we have the current (I) as 0.75 A and the time (t) as 240 seconds. We can plug these values into the formula:\n\nQ = I × t\nQ = 0.75 A × 240 s\n\nStep 4: Calculate the charge.\nQ = 180 C\n\nFinal answer: The charge that flows through the wire is 180 coulombs.\n\nTo encourage further learning, consider this question:\n\nIf the same current of 0.75 A flows through a different wire for 10 minutes, how much charge would flow through it? (Remember to convert the time to seconds before calculating.)",
+    "passed": true,
+    "seconds": 57
+  },
+  {
+    "id": "heat",
+    "question": "0.4 kg of water is heated from 23.5 °C to 87.2 °C. The specific heat capacity of water is 4200 J/(kg °C). How much heat is absorbed, in joules?",
+    "answer": "Step 1: Identify the given values.\n- Mass of water (m) = 0.4 kg\n- Initial temperature (T1) = 23.5 °C\n- Final temperature (T2) = 87.2 °C\n- Specific heat capacity of water (c) = 4200 J/(kg °C)\n\nStep 2: Calculate the change in temperature (ΔT).\nΔT = T2 - T1\nΔT = 87.2 °C - 23.5 °C\nΔT = 63.7 °C\n\nStep 3: Use the formula to calculate the heat absorbed (Q).\nQ = m × c × ΔT\n\nStep 4: Substitute the given values into the formula.\nQ = 0.4 kg × 4200 J/(kg °C) × 63.7 °C\n\nStep 5: Perform the calculation.\nQ = 0.4 × 4200 × 63.7\nQ = 17496 × 63.7\nQ = 1119379.2 J\n\nFinal answer: The water absorbs 1119379.2 joules of heat.\n\nTo encourage further learning, consider this question:\n\nIf the same amount of heat is added to 0.2 kg of aluminum with a specific heat capacity of 900 J/(kg °C), what would be the increase in temperature? (Assume no heat loss to the surroundings.)",
+    "passed": false,
+    "seconds": 70
+  },
+  {
+    "id": "parallel-resistors",
+    "question": "Resistors of 12 ohms and 18 ohms are connected in parallel. What is the equivalent resistance in ohms?",
+    "answer": "Step 1: Understand the formula for calculating the equivalent resistance (Re) of resistors connected in parallel. The formula is:\n\n1/Re = 1/R1 + 1/R2\n\nwhere R1 and R2 are the resistances of the individual resistors.\n\nStep 2: Identify the given values.\nR1 = 12 ohms\nR2 = 18 ohms\n\nStep 3: Plug the values into the formula:\n\n1/Re = 1/12 + 1/18\n\nStep 4: Find a common denominator for the fractions:\n\nThe common denominator for 12 and 18 is 36. So, we rewrite the fractions:\n\n1/Re = 3/36 + 2/36\n\nStep 5: Add the fractions:\n\n1/Re = (3 + 2)/36\n1/Re = 5/36\n\nStep 6: Solve for Re by taking the reciprocal of both sides:\n\nRe = 36/5\n\nStep 7: Simplify the result:\n\nRe = 7.2 ohms\n\nFinal answer: The equivalent resistance of the 12-ohm and 18-ohm resistors connected in parallel is 7.2 ohms.\n\nNow, consider how the equivalent resistance would change if we added another resistor in parallel. What would happen to the total resistance?",
+    "passed": true,
+    "seconds": 64
+  },
+  {
+    "id": "percent-hard",
+    "question": "What is 17.5% of 2,480?",
+    "answer": "Step 1: Convert the percentage to a decimal.\nTo convert a percentage to a decimal, divide it by 100. So, 17.5% becomes 0.175.\n\nStep 2: Multiply the decimal by the given number.\nNow, multiply the decimal (0.175) by the given number (2,480).\n\n0.175 × 2,480 = 432\n\nFinal answer: 17.5% of 2,480 is 432.\n\nDoes this answer make sense considering the size and units involved? Yes, it does. The number 432 is a reasonable result for 17.5% of 2,480, and the units are consistent (no units needed as it's a pure number).\n\nNow, here's a related question to encourage further learning:\n\nIf you were to increase the percentage from 17.5% to 20%, how much would that change the result?",
+    "passed": false,
+    "seconds": 49
+  },
+  {
+    "id": "unit-of-force",
+    "question": "What is the SI unit of force?",
+    "answer": "The SI (International System of Units) unit of force is the Newton, symbolized as 'N'. The formula to define force is derived from Newton's second law of motion, which states that force equals mass times acceleration (F = m × a).\n\nHere are the steps to understand this concept:\n\n1. Identify the variables: In this case, 'm' represents mass (measured in kilograms, kg) and 'a' represents acceleration (measured in meters per second squared, m/s^2).\n\n2. Understand the formula: The formula F = m × a shows that force is the product of mass and acceleration.\n\n3. Recognize the unit: Since force is calculated by multiplying mass (kg) and acceleration (m/s^2), the resulting unit is kilogram-meter per second squared (kg·m/s^2).\n\n4. Simplify the unit: The simplified unit for force in the SI system is the Newton (N).\n\nFinal answer: The SI unit of force is the Newton (N).\n\nNow, to test your understanding, consider this question: What would be the force exerted by a 5 kg object accelerating at 2 m/s^2? (Hint: Use the formula F = m × a)",
+    "passed": true,
+    "seconds": 55
+  },
+  {
+    "id": "powerhouse",
+    "question": "Which part of the cell is called the powerhouse of the cell?",
+    "answer": "The part of the cell that is referred to as the powerhouse is the mitochondria. Here's a step-by-step explanation:\n\n1. The mitochondria are organelles found in most eukaryotic cells.\n2. Their primary function is to generate energy for the cell.\n3. They do this by converting nutrients into adenosine triphosphate (ATP), which is the cell's main energy currency.\n4. This process is known as cellular respiration.\n5. Because of their role in energy production, mitochondria are often called the powerhouse of the cell.\n\nFinal answer: The mitochondria are known as the powerhouse of the cell.\n\nNow, to encourage further learning, here's a question:\n\nWhat is the main molecule produced by mitochondria that serves as the energy currency of the cell?",
+    "passed": true,
+    "seconds": 42
+  },
+  {
+    "id": "water-formula",
+    "question": "What is the chemical formula of water?",
+    "answer": "1. Identify the elements that make up water: Hydrogen (H) and Oxygen (O).\n2. Determine the ratio of these elements in water: There are 2 Hydrogen atoms for every 1 Oxygen atom.\n3. Write the chemical formula using the symbols for Hydrogen and Oxygen, and the ratio as subscripts: H₂O.\n\nFinal answer: The chemical formula of water is H₂O.\n\nTo encourage further learning: What is the molecular weight of water (H₂O)?",
+    "passed": true,
+    "seconds": 29
+  },
+  {
+    "id": "third-law",
+    "question": "State Newton's third law of motion.",
+    "answer": "Newton's third law of motion states that for every action, there is an equal and opposite reaction. This means that whenever one object exerts a force on a second object, the second object simultaneously exerts a force equal in magnitude and opposite in direction on the first object.\n\nHere's a step-by-step breakdown:\n\n1. Identify the action force: This is the force exerted by one object on another.\n2. Recognize the reaction force: This is the force exerted by the second object back on the first object.\n3. Understand the characteristics of these forces:\n   a. Equal in magnitude: The forces are of the same strength.\n   b. Opposite in direction: The forces act in opposite directions.\n\nFor example, when you jump off a small boat onto the shore, you push down on the boat (action force), and the boat pushes you upwards with an equal force (reaction force).\n\nFinal answer: Newton's third law of motion: For every action, there is an equal and opposite reaction.\n\nNow, think about how this law applies when you're pushing against a wall. What happens to the wall and you?",
+    "passed": true,
+    "seconds": 52
+  }
+]

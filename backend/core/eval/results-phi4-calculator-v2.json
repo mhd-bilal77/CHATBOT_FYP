@@ -1,0 +1,128 @@
+[
+  {
+    "id": "acceleration",
+    "question": "A car starts from rest and reaches a velocity of 20 m/s in 5 seconds. What is its acceleration in m/s^2?",
+    "answer": "Let's calculate the acceleration step by step:\n\n1. We know the final velocity (v) is 20 m/s and the initial velocity (u) is 0 m/s (since the car starts from rest).\n2. The time (t) taken to reach this velocity is 5 seconds.\n3. The formula to calculate acceleration (a) is a = (v - u) / t.\n4. Putting in the values and units: a = (20 m/s - 0 m/s) / 5 s.\n5. Simplify the equation: a = 20 m/s / 5 s.\n6. Calculate the result: a = 4 m/s^2.\n\nFinal answer: The car's acceleration is 4 m/s^2.",
+    "passed": true,
+    "seconds": 53
+  },
+  {
+    "id": "force",
+    "question": "A force acts on a 12 kg box and gives it an acceleration of 2.5 m/s^2. What is the force in newtons?",
+    "answer": "The formula to calculate force is F = m * a where F is force in newtons, m is the mass in kilograms and a is the acceleration in m/s^2.\n\nLet's calculate the force step by step:\n\n1. We know the mass m = 12 kg and the acceleration a = 2.5 m/s^2.\n2. Using the formula F = m * a, we get F = 12 * 2.5.\n3. After calculating the multiplication, F = 30 newtons.\n\nFinal answer: The force acting on the box is 30 newtons.",
+    "passed": true,
+    "seconds": 35
+  },
+  {
+    "id": "kinetic-energy",
+    "question": "Find the kinetic energy in joules of a 2 kg ball moving at 3 m/s.",
+    "answer": "The kinetic energy (KE) can be calculated using the formula:\nKE = 0.5 * m * v^2\n\nSubstitute the values:\nKE = 0.5 * 2 * 3^2\n\nCalculate the result:\nKE = 0.5 * 2 * 9\nKE = 9 J\n\nFinal answer: The kinetic energy of the 2 kg ball moving at 3 m/s is 9 J.",
+    "passed": true,
+    "seconds": 30
+  },
+  {
+    "id": "speed",
+    "question": "A bus travels 150 km in 2.5 hours. What is its average speed in km/h?",
+    "answer": "Let's calculate the average speed step by step:\n\n1. We know the distance traveled is 150 km and the time taken is 2.5 hours.\n2. The formula for average speed is distance divided by time.\n3. Substituting the values into the formula gives us average speed = 150 km ÷ 2.5 h.\n4. Let's calculate the exact result: average speed = 150 ÷ 2.5 = 60 km/h.\n5. Final answer: The average speed of the bus is 60 km/h.",
+    "passed": true,
+    "seconds": 33
+  },
+  {
+    "id": "moles-water",
+    "question": "How many moles are there in 36 g of water (H2O)? Use H = 1 and O = 16.",
+    "answer": "Let's calculate the moles of water step by step:\n\n1. Write the formula for the molar mass of water (H2O): M(H2O) = 2 * M(H) + M(O) = 2 * 1 + 16 = 18 g/mol.\n2. Write the formula to calculate moles (n): n(H2O) = m(H2O) / M(H2O) = 36 g / 18 g/mol.\n3. Write the exact calculation and result: n(H2O) = 36 g / 18 g/mol = 2 moles.\n4. Write the units and repeat the result for clarity: n(H2O) = 2 moles (H2O).\n\nFinal answer: There are 2 moles of water in 36 g of H2O.",
+    "passed": true,
+    "seconds": 43
+  },
+  {
+    "id": "density",
+    "question": "An object has a mass of 250 g and a volume of 50 cm^3. What is its density in g/cm^3?",
+    "answer": "The formula for density is density = mass / volume.\n\nLet's calculate the density step by step:\n\n1. Convert the mass from grams to kilograms (if needed), but in this case, we keep it in grams.\n2. Divide the mass by the volume.\n\nThe calculation would look like this:\n\ndensity = 250 g / 50 cm^3\n\nNow let's calculate the exact result:\n\ndensity = 5 g/cm^3\n\nFinal answer: The density of the object is 5 g/cm^3.",
+    "passed": true,
+    "seconds": 32
+  },
+  {
+    "id": "percent",
+    "question": "What is 15% of 640?",
+    "answer": "Let's calculate 15% of 640 step by step:\n\n1. Convert the percentage to a decimal by dividing by 100: 15% = 15/100 = 0.15.\n2. Multiply the decimal by the number to find the percentage of the number: 0.15 * 640.\n3. The exact result of the multiplication will give us the final answer.\n\nNow let's perform the calculation:\n\n0.15 * 640 = 96\n\nFinal answer: 96",
+    "passed": true,
+    "seconds": 30
+  },
+  {
+    "id": "circle-area",
+    "question": "Find the area of a circle of radius 7 cm, using pi = 3.1416. Give the answer in cm^2.",
+    "answer": "The formula for the area of a circle is Area = π * r^2.\n\n1. Write down the formula and the values:\n   Area = pi * r^2 = 3.1416 × 7^2 = 153.9384\n cm^2\n\nFinal answer: The area of the circle is 153.9384 cm^2.",
+    "passed": true,
+    "seconds": 27
+  },
+  {
+    "id": "force-hard",
+    "question": "A car of mass 1,250 kg accelerates at 3.4 m/s^2. What is the net force on it in newtons?",
+    "answer": "The formula to calculate the net force (F) on an object is F = m * a, where m is the mass and a is the acceleration.\n\nLet's calculate the force step by step:\n\n1. Write down the values and the formula:\n   m = 1,250 kg\n   a = 3.4 m/s^2\n   F = m * a\n\n2. Insert the values and calculate:\n   F = 1,250 kg * 3.4 m/s^2\n\nFinal answer: F = 4250 N",
+    "passed": true,
+    "seconds": 33
+  },
+  {
+    "id": "kinetic-energy-hard",
+    "question": "Find the kinetic energy in joules of a 0.45 kg ball moving at 18 m/s.",
+    "answer": "The kinetic energy (KE) can be calculated using the formula:\nKE = 0.5 * m * v^2\n\nWhere m is the mass in kilograms and v is the velocity in meters per second.\n\nLet's calculate the kinetic energy step by step:\n\nKE = 0.5 × 0.45 × (18^2) = 72.9 J\n\nFinal answer: The kinetic energy of the ball is 72.9 J.",
+    "passed": true,
+    "seconds": 39
+  },
+  {
+    "id": "charge",
+    "question": "A current of 0.75 A flows through a wire for 4 minutes. How much charge flows, in coulombs?",
+    "answer": "The charge Q in coulombs can be calculated by the formula Q = I * t, where I is the current in amperes and t is the time in seconds.\n\nStep 1: Convert the time from minutes to seconds.\nt = 4 minutes * 60 seconds/minute = 240 seconds\n\nStep 2: Calculate the charge.\nQ = I * t = 0.75 A * 240 s = 180 C\n\nFinal answer: The charge that flows is 180 C.",
+    "passed": true,
+    "seconds": 33
+  },
+  {
+    "id": "heat",
+    "question": "0.4 kg of water is heated from 23.5 °C to 87.2 °C. The specific heat capacity of water is 4200 J/(kg °C). How much heat is absorbed, in joules?",
+    "answer": "The formula to calculate the heat absorbed is Q = mcΔT, where:\nQ is the heat absorbed in joules,\nm is the mass in kilograms,\nc is the specific heat capacity in J/(kg °C),\nΔT is the change in temperature in degrees Celsius.\n\nThe values are:\nm = 0.4 kg,\nc = 4200 J/(kg °C),\nΔT = 87.2 °C - 23.5 °C = 63.7 °C.\n\nNow let's calculate the heat absorbed:\n\nQ = 0.4 × 4200 × 63.7 = 107016 J.\n\nFinal answer: The heat absorbed is 107016 J.",
+    "passed": true,
+    "seconds": 35
+  },
+  {
+    "id": "parallel-resistors",
+    "question": "Resistors of 12 ohms and 18 ohms are connected in parallel. What is the equivalent resistance in ohms?",
+    "answer": "The formula for equivalent resistance in parallel is 1/Re = 1/R1 + 1/R2\n\nStep 1: Write down the values and units:\nR1 = 12 ohms and R2 = 18 ohms\n\nStep 2: Substitute the values in the formula and calculate:\n1/Re = 1/12 + 1/18\n1/Re = 0.0833 + 0.0556\n1/Re = 0.1389\n\nStep 3: Invert the result to find the equivalent resistance:\nRe = 1 / 0.1389\nRe = 7.2 ohms\n\nFinal answer: The equivalent resistance of 12 ohms and 18 ohms resistors in parallel is 7.2 ohms.",
+    "passed": true,
+    "seconds": 36
+  },
+  {
+    "id": "percent-hard",
+    "question": "What is 17.5% of 2,480?",
+    "answer": "Let's calculate step by step:\n\n1. Convert the percentage to a decimal by dividing by 100: 17.5% = 17.5 / 100 = 0.175.\n2. Multiply the decimal by the number to find the percentage of the number: 0.175 * 2480 = 434.\nFinal answer: 17.5% of 2,480 is 434.",
+    "passed": true,
+    "seconds": 25
+  },
+  {
+    "id": "unit-of-force",
+    "question": "What is the SI unit of force?",
+    "answer": "The SI unit of force is the Newton (N).\n\nFinal answer: ...",
+    "passed": true,
+    "seconds": 15
+  },
+  {
+    "id": "powerhouse",
+    "question": "Which part of the cell is called the powerhouse of the cell?",
+    "answer": "The part of the cell that is called the powerhouse of the cell is the mitochondrion.\n\nFinal answer: The mitochondrion.",
+    "passed": true,
+    "seconds": 16
+  },
+  {
+    "id": "water-formula",
+    "question": "What is the chemical formula of water?",
+    "answer": "The chemical formula of water is H2O.\nFinal answer: H2O.",
+    "passed": true,
+    "seconds": 15
+  },
+  {
+    "id": "third-law",
+    "question": "State Newton's third law of motion.",
+    "answer": "Newton's third law of motion states that for every action, there is an equal and opposite reaction. This means that whenever one object exerts a force on a second object, the second object exerts a force of the same magnitude but in the opposite direction on the first object.\n\nFinal answer: Newton's third law of motion.",
+    "passed": true,
+    "seconds": 22
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {"id": "acceleration", "question": "A car starts from rest and reaches a velocity of 20 m/s in 5 seconds. What is its acceleration in m/s^2?", "expect_number": 4},
+  {"id": "force", "question": "A force acts on a 12 kg box and gives it an acceleration of 2.5 m/s^2. What is the force in newtons?", "expect_number": 30},
+  {"id": "kinetic-energy", "question": "Find the kinetic energy in joules of a 2 kg ball moving at 3 m/s.", "expect_number": 9},
+  {"id": "speed", "question": "A bus travels 150 km in 2.5 hours. What is its average speed in km/h?", "expect_number": 60},
+  {"id": "moles-water", "question": "How many moles are there in 36 g of water (H2O)? Use H = 1 and O = 16.", "expect_number": 2},
+  {"id": "density", "question": "An object has a mass of 250 g and a volume of 50 cm^3. What is its density in g/cm^3?", "expect_number": 5},
+  {"id": "percent", "question": "What is 15% of 640?", "expect_number": 96},
+  {"id": "circle-area", "question": "Find the area of a circle of radius 7 cm, using pi = 3.1416. Give the answer in cm^2.", "expect_number": 153.94},
+  {"id": "force-hard", "question": "A car of mass 1,250 kg accelerates at 3.4 m/s^2. What is the net force on it in newtons?", "expect_number": 4250},
+  {"id": "kinetic-energy-hard", "question": "Find the kinetic energy in joules of a 0.45 kg ball moving at 18 m/s.", "expect_number": 72.9},
+  {"id": "charge", "question": "A current of 0.75 A flows through a wire for 4 minutes. How much charge flows, in coulombs?", "expect_number": 180},
+  {"id": "heat", "question": "0.4 kg of water is heated from 23.5 °C to 87.2 °C. The specific heat capacity of water is 4200 J/(kg °C). How much heat is absorbed, in joules?", "expect_number": 107016},
+  {"id": "parallel-resistors", "question": "Resistors of 12 ohms and 18 ohms are connected in parallel. What is the equivalent resistance in ohms?", "expect_number": 7.2},
+  {"id": "percent-hard", "question": "What is 17.5% of 2,480?", "expect_number": 434},
+  {"id": "unit-of-force", "question": "What is the SI unit of force?", "expect_any": ["newton"]},
+  {"id": "powerhouse", "question": "Which part of the cell is called the powerhouse of the cell?", "expect_any": ["mitochondri"]},
+  {"id": "water-formula", "question": "What is the chemical formula of water?", "expect_any": ["H2O", "H₂O"]},
+  {"id": "third-law", "question": "State Newton's third law of motion.", "expect_any": ["opposite"]}
+]
